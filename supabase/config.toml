@@ -1,0 +1,4 @@
+project_id = "fiesta-2026"
+
+[functions.fiesta]
+verify_jwt = false

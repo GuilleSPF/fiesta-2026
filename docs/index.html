@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es-PY">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080b0d" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Fiesta de fin de año 2026 · Sympatheia</title>
+    <link rel="stylesheet" href="./estilos.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;550;650;750&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <script defer src="./vendor/gsap.min.js"></script>
+    <script type="module" src="./invitacion.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#principal">Ir al contenido</a>
+    <header class="mast wrap">
+      <a class="brand" href="#inicio"
+        ><img
+          src="./assets/sympatheia-oscuro.png"
+          width="1000"
+          height="208"
+          alt="Sympatheia, inicio"
+      /></a>
+      <nav aria-label="Principal">
+        <a id="nav-destination" href="#asistencia">Mi invitación</a>
+        <button class="sound" id="sound" type="button" aria-pressed="true">
+          <b aria-hidden="true">♫</b> <span>Sonido</span>
+        </button>
+      </nav>
+    </header>
+    <main id="principal">
+      <div class="intro-track">
+      <section class="poster" id="inicio" aria-labelledby="titulo">
+        <div class="party-cover" aria-hidden="true"><img src="./assets/brindis.jpg" alt="" fetchpriority="high" width="1536" height="1024" /></div>
+        <div class="poster-inner wrap">
+          <div class="invitation">
+            <p class="dateline"><time datetime="2026-12-19">Sábado 19 de diciembre de 2026</time></p>
+            <h1 id="titulo"><span class="title-line">Fiesta de</span> <em>fin de año<span aria-hidden="true">.</span></em></h1>
+            <button type="button" class="btn mango" data-confirm>
+              Confirmá y descubrí el destino <span aria-hidden="true">↗</span>
+            </button>
+            <a class="btn mango" id="hero-destination" href="#destino" hidden>Ver el destino <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="portal" id="mystery-mark" aria-hidden="true">
+            <div class="symbol-zoom"><div class="symbol-rotor">
+              <svg class="badge-ring" viewBox="0 0 200 200"><defs><path id="anillo" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#anillo" textLength="500">Fiesta de fin de año ✦ 19·12·2026 ✦ Sympatheia ✦</textPath></text></svg>
+              <img src="./assets/sympatheia-simbolo.svg" alt="" fetchpriority="high" width="208" height="208" />
+            </div></div>
+          </div>
+          <button class="spin-toggle" id="spin-toggle" type="button" aria-label="Pausar giro del símbolo" hidden>Ⅱ</button>
+          <a class="scroll-cue" id="scroll-cue" href="#salida"><span aria-hidden="true">↓</span> El viaje</a>
+        </div>
+      </section>
+      </div>
+      <section class="gallery" id="destino" aria-labelledby="gallery-title" hidden>
+        <div class="destination-scene">
+          <div class="destination-photo" hidden><img id="reveal-photo" alt="" /></div>
+          <div class="destination-heading wrap">
+            <p class="kicker">¡Asistencia confirmada!</p>
+            <h2 id="gallery-title" tabindex="-1"></h2>
+            <p id="gallery-area"></p>
+          </div>
+        </div>
+        <div class="photo-tour" id="photo-tour" hidden>
+            <div class="tour-heading wrap">
+              <h2>Una vuelta por la quinta</h2>
+              <a class="under" id="gallery-link" target="_blank" rel="noopener noreferrer" hidden>Ver más fotos del lugar</a>
+            </div>
+            <div class="tour-track">
+              <div class="tour-viewport">
+                <div class="photos" id="venue-photos"></div>
+                <div class="tour-controls wrap" id="tour-controls" hidden>
+                  <p>Deslizá o usá las flechas</p>
+                  <div class="tour-buttons">
+                    <button type="button" id="tour-prev" aria-label="Escena anterior" aria-controls="venue-photos">←</button>
+                    <span id="tour-count"></span>
+                    <button type="button" id="tour-next" aria-label="Escena siguiente" aria-controls="venue-photos">→</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+        </div>
+      </section>
+      <section class="route" id="salida" aria-labelledby="route-heading">
+        <div class="trip-ticket wrap">
+          <div class="ticket-art">
+            <button class="photo-frame" type="button" data-photo-title="El viaje en bus" aria-label="Ampliar ilustración del viaje en bus">
+              <img src="./assets/viaje.jpg" alt="Ilustración de un bus en un camino arbolado" loading="lazy" />
+              <span class="expand-icon" aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <div class="ticket-body">
+            <p class="kicker">Vamos y volvemos en bus</p>
+            <h2 id="route-heading">Podés tomar tranqui 🍻</h2>
+            <div class="stops">
+              <article>
+                <span class="waypoint" aria-hidden="true"></span>
+                <div>
+                  <p class="stop-info">Salida <strong>10:00</strong></p>
+                  <h3>Plaza Libertad</h3>
+                  <p>Villarrica</p>
+                  <a
+                    class="map-link"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=Plaza+Libertad%2C+Villarrica%2C+Paraguay"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Ubicar la plaza</a
+                  >
+                </div>
+              </article>
+              <article>
+                <span class="waypoint" aria-hidden="true"></span>
+                <div>
+                  <p class="stop-info">Regreso <strong>22:00</strong></p>
+                  <h3 id="stop-name">Destino sorpresa</h3>
+                  <p id="stop-area">Confirmá tu asistencia para revelar el lugar.</p>
+                  <a class="map-link" id="stop-map" target="_blank" rel="noopener noreferrer" hidden>Ver en el mapa</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      <div class="count-strip" role="group" aria-label="Cuenta regresiva">
+        <div class="wrap strip-inner">
+          <p id="count-label">Falta para la salida</p>
+          <div class="clock" id="clock" role="timer">
+            <span><b id="days">—</b> días</span><i>/</i
+            ><span><b id="hours">—</b> h</span><i>/</i
+            ><span><b id="minutes">—</b> min</span><i>/</i
+            ><span><b id="seconds">—</b> s</span>
+          </div>
+        </div>
+      </div>
+      </section>
+      <section class="pass-section" id="asistencia">
+        <div class="pass-panel wrap">
+        <img
+          class="pass-art"
+          src="./assets/premio-disco.jpg"
+          width="324"
+          height="324"
+          alt=""
+          loading="lazy"
+        />
+        <div class="pass-info">
+          <h2 id="pass-heading">¿Te sumás?</h2>
+          <p id="pass-description">Confirmá tu asistencia para descubrir el lugar de la fiesta.</p>
+          <button type="button" class="btn mango" id="pass-action" data-confirm>Confirmá y descubrí el destino</button>
+        </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#inicio"
+        ><img
+          src="./assets/sympatheia.png"
+          width="698"
+          height="163"
+          alt="Sympatheia, inicio" /></a
+      ><a
+        class="under"
+        href="https://youtu.be/3tEHhANYHfA"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Conocé al equipo</a
+      >
+    </footer>
+    <dialog id="photo-viewer" aria-labelledby="photo-title">
+      <div class="viewer-head">
+        <h2 id="photo-title" aria-live="polite"></h2>
+        <button type="button" id="close-photo" aria-label="Cerrar imagen" autofocus>×</button>
+      </div>
+      <div class="viewer-image"><img id="full-photo" alt="" /></div>
+      <div class="viewer-nav" id="viewer-nav" hidden>
+        <button type="button" id="viewer-prev" aria-label="Imagen anterior">←</button>
+        <span id="viewer-count"></span>
+        <button type="button" id="viewer-next" aria-label="Imagen siguiente">→</button>
+      </div>
+    </dialog>
+    <audio id="cafecito" preload="auto" src="./assets/cafecito.mp3"></audio>
+    <dialog id="pass" aria-labelledby="stage-title">
+      <div class="dialog-head">
+        <span id="pass-label">Mi invitación</span
+        ><button type="button" id="close" aria-label="Cerrar invitación">
+          ×
+        </button>
+      </div>
+      <div class="paper">
+        <h2 tabindex="-1" id="stage-title">Confirmá tu asistencia</h2>
+        <p id="stage-copy"></p>
+        <p class="demo-note" id="demo-note" hidden></p>
+        <form id="identity">
+          <label for="ci">Cédula de identidad</label
+          ><input
+            id="ci"
+            name="ci"
+            inputmode="numeric"
+            autocomplete="off"
+            maxlength="24"
+            required
+            placeholder="Ej. 1.234.567"
+          />
+          <button type="submit" class="btn green">Confirmar y revelar el lugar</button>
+        </form>
+        <div id="ballot" hidden>
+          <div class="award-banner">
+            <div class="award-text">
+              <p id="step"></p>
+              <h3 id="question"></h3>
+              <p id="detail"></p>
+            </div>
+            <img id="award-art" alt="" width="180" height="180" />
+          </div>
+          <div id="progress" aria-hidden="true"></div>
+          <form id="choices">
+            <fieldset aria-labelledby="question">
+              <div id="people"></div>
+            </fieldset>
+            <div class="actions">
+              <button type="button" class="under back" id="back">Atrás</button
+              ><button type="submit" class="btn green" id="next">
+                Siguiente
+              </button>
+            </div>
+          </form>
+        </div>
+        <button type="button" class="btn green" id="finish" hidden>
+          Volver a la fiesta
+        </button>
+        <p role="status" id="status"></p>
+      </div>
+    </dialog>
+    <noscript
+      ><p>Activá JavaScript para confirmar tu asistencia y votar.</p></noscript
+    >
+  </body>
+</html>
