@@ -52,17 +52,11 @@ Deno.serve(async (request) => {
   if (!body || typeof body !== "object") return reply({}, 400);
   try {
     if (body.accion === "confirmar") {
-      if (
-        typeof body.ci !== "string" ||
-        body.ci.length > 30 ||
-        typeof body.pase !== "string" ||
-        !/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(body.pase)
-      ) {
+      if (typeof body.ci !== "string" || body.ci.length > 30) {
         return reply({ estado: "invalido" });
       }
-      const { data, error } = await db.rpc("fiesta_confirmar", {
+      const { data, error } = await db.rpc("fiesta_confirmar_ci", {
         p_ci: body.ci,
-        p_pase: body.pase,
       });
       if (error) return reply({}, 503);
       if (data.estado === "confirmado" || data.estado === "enviado") {

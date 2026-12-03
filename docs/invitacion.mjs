@@ -17,19 +17,6 @@ const request = preview ? callDemo : callFiesta;
 const pass = $("pass");
 const departure = Date.parse("2026-12-19T10:00:00-03:00");
 
-function readPass() {
-  const fromUrl = new URLSearchParams(location.hash.slice(1)).get("pase");
-  try {
-    if (fromUrl) {
-      sessionStorage.setItem("fiesta-pase", fromUrl);
-      history.replaceState(null, "", location.pathname + location.search);
-    }
-    return fromUrl || sessionStorage.getItem("fiesta-pase");
-  } catch {
-    return fromUrl;
-  }
-}
-const personalPass = readPass();
 
 function tick() {
   let left = Math.ceil((departure - Date.now()) / 1000);
@@ -228,20 +215,16 @@ function showIdentity() {
 
 function openInvite() {
   pass.showModal();
-  if (!preview && (!configured || !personalPass)) {
+  if (!preview && !configured) {
     showStage(
       "unavailable",
-      "Tu pase personal",
-      configured
-        ? "Abrí el enlace personal que te compartió la organización para confirmar con tu CI."
-        : "Las confirmaciones reales todavía no están habilitadas.",
+      "Mi invitación",
+      "Las confirmaciones reales todavía no están habilitadas.",
     );
-    if (!configured) {
-      const link = document.createElement("a");
-      link.href = "?demo=1#asistencia";
-      link.textContent = "Probar la invitación con datos de ejemplo";
-      $("status").append(link);
-    }
+    const link = document.createElement("a");
+    link.href = "?demo=1#asistencia";
+    link.textContent = "Probar la invitación con datos de ejemplo";
+    $("status").append(link);
   } else if (stage === "ready") {
     if (data.estado === "enviado") done();
     else if (data.preguntas.length && data.candidatos.length) renderQuestion();
@@ -263,7 +246,7 @@ function done() {
   showStage(
     "done",
     "¡Nos vemos en la fiesta!",
-    "Tu asistencia está confirmada y tu pase ya registró un envío. ¡Gracias por votar!",
+    "Tu asistencia está confirmada y tu voto ya quedó registrado. ¡Gracias por votar!",
   );
   if (preview) {
     const restart = document.createElement("button");
@@ -290,7 +273,7 @@ async function sending(button, action) {
     await action();
   } catch {
     $("status").textContent =
-      "No pudimos comprobar el envío. Reintentá con este pase.";
+      "No pudimos comprobar el envío. Reintentá en un momento.";
   } finally {
     busy = false;
     button.disabled = false;
@@ -312,11 +295,10 @@ $("identity").addEventListener("submit", (event) => {
       const response = await request({
         accion: "confirmar",
         ci,
-        pase: personalPass,
       });
       if (response.estado === "invalido") {
         $("status").textContent =
-          "La CI y el pase no coinciden. Revisá la cédula y abrí tu enlace personal.";
+          "No encontramos esa cédula en la lista del equipo. Revisá los números o avisá a la organización.";
         return;
       }
       if (!["enviado", "confirmado"].includes(response.estado) || !response.destino)
@@ -446,7 +428,7 @@ $("choices").addEventListener("submit", (event) => {
     }
     showIdentity();
     $("status").textContent =
-      "Volvé a ingresar con tu pase para cargar la votación actual.";
+      "Volvé a ingresar tu CI para cargar la votación actual.";
   }).finally(() => {
     fieldset.disabled = false;
   });
