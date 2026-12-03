@@ -279,7 +279,8 @@ export function iniciarEfectos() {
           rotation: () => gsap.utils.random(-180, 180), scale: 0, opacity: 0,
           duration: 1.2, ease: "expo.out", stagger: { each: 0.04, from: "random" },
         }, 0.9)
-        .from("#gallery-area", { y: 20, opacity: 0, duration: 0.6 }, 1.6);
+        .from("#gallery-area", { y: 20, opacity: 0, duration: 0.6 }, 1.6)
+        .from("#vote-hint:not([hidden])", { y: 30, scale: 0.85, opacity: 0, duration: 0.8, ease: "back.out(2)", clearProps: "transform,opacity" }, 2);
     });
     escuchar(document, "destino-revelado", contexto.revelarDestino);
 

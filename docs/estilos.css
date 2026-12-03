@@ -866,3 +866,14 @@ main { overflow-x: clip; }
 .loader-core img { width: clamp(4.5rem, 10vw, 7rem); filter: drop-shadow(0 0 30px #e4ed5066); }
 .loader-year { font: 400 clamp(4rem, 14vw, 9rem)/.9 "Instrument Serif", Georgia, serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; background: linear-gradient(100deg, #ffc68c, #fff1c9, #ff9c7a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .loader-line { width: 10rem; height: 2px; background: linear-gradient(90deg, #e4ed50, #ff8062); transform-origin: left; }
+
+.vote-hint {
+  display: inline-flex; align-items: center; gap: .7rem; margin-top: 1.4rem; max-width: 40rem;
+  padding: .8rem 1.1rem; border-radius: 1rem; text-decoration: none;
+  background: #e4ed50; color: #211638; font-weight: 550; line-height: 1.35;
+  box-shadow: 0 12px 34px -10px #e4ed5099;
+}
+.vote-hint > span:first-child { font-size: 1.6rem; }
+.vote-hint > span:last-child { font-size: 1.2rem; font-weight: 750; }
+.vote-hint:hover { transform: translateY(-2px); }
+.vote-hint:focus-visible { outline-color: #fff1c9; }

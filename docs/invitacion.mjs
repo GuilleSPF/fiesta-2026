@@ -241,6 +241,7 @@ function done() {
   data = null;
   choices = {};
   $("people").replaceChildren();
+  $("vote-hint").hidden = true;
   $("pass-action").textContent = "Ver mi confirmación";
   $("pass-description").textContent = "¡Gracias por votar! Ya registramos tu participación.";
   showStage(
@@ -307,12 +308,13 @@ $("identity").addEventListener("submit", (event) => {
       data = response;
       revelarDestino(data.destino);
       const hayPremios = data.estado === "confirmado" && data.preguntas.length && data.candidatos.length;
+      $("vote-hint").hidden = !hayPremios;
       if (data.estado === "enviado") {
         $("pass-action").textContent = "Ver mi confirmación";
         $("pass-description").textContent = "¡Gracias por votar! Ya registramos tu participación.";
       } else if (hayPremios) {
         $("pass-action").textContent = "Ir a votar";
-        $("pass-description").textContent = "Elegí a tus compañeros para los premios de la fiesta. Tu voto es anónimo.";
+        $("pass-description").textContent = "Elegí a tus compañeros para los premios de la fiesta. Es todo en broma, así que votá con humor. Tu voto es anónimo.";
       } else {
         $("pass-action").textContent = "Consultar los premios";
         $("pass-description").textContent = "Los premios todavía se están preparando.";
@@ -335,7 +337,7 @@ function renderQuestion() {
     "ballot",
     "Premios del equipo",
     index === 0
-      ? "Tu voto es anónimo. Solo se guardan los totales."
+      ? "Es todo en broma: votá con humor. Tu voto es anónimo y solo se guardan los totales."
       : "Tu voto es anónimo. Podés revisar tus elecciones antes de enviar.",
   );
   $("step").textContent =
