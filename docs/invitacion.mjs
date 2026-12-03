@@ -373,7 +373,7 @@ function renderQuestion() {
       ? "meme"
       : /\bGPS\b/i.test(q.titulo)
         ? "brujula"
-        : "disco";
+        : ["disco", "taza", "meme", "brujula"][index % 4];
   $("award-art").src = "./assets/premio-" + illustration + ".jpg";
   $("people").replaceChildren(
     ...data.candidatos.map((person) => {
