@@ -1,5 +1,5 @@
-// Copiar la URL del proyecto y su clave publicable de Supabase.
+// URL del proyecto y su clave publicable de Supabase.
 export const supabase = {
-  url: "",
-  publishableKey: "",
+  url: "https://czfvoqhyfowqakslrfql.supabase.co",
+  publishableKey: "sb_publishable_6h0gy0n4NjTfOpfmd0cMcA_8jlw48Uu",
 };
