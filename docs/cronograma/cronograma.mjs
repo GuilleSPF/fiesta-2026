@@ -97,8 +97,9 @@ const iconos = {
       <path d="M60 50 v30" stroke="#1a1030" stroke-width="4"/>
       <path d="M36 60 h10" stroke="#fff8" stroke-width="4" stroke-linecap="round"/>
     </g>
-    <text class="z" x="82" y="38" font-size="18" font-weight="800" fill="#fff5df" font-family="sans-serif">z</text>
-    <text class="z" x="94" y="24" font-size="24" font-weight="800" fill="#fff5df" font-family="sans-serif">Z</text>
+    <path class="energia" d="M92 14 l-9 16 h8 l-5 14 l13 -19 h-8 l5 -11 z" fill="#e4ed50" stroke="#1a1030" stroke-width="2.5" stroke-linejoin="round"/>
+    <path class="energia" d="M22 22 l-6 11 h6 l-3 9 l9 -13 h-6 l3 -7 z" fill="#ffc68c" stroke="#1a1030" stroke-width="2" stroke-linejoin="round"/>
+    <path class="energia" d="M100 82 l-6 10 h5 l-3 9 l9 -12 h-5 l3 -7 z" fill="#ff9c7a" stroke="#1a1030" stroke-width="2" stroke-linejoin="round"/>
     </svg>`,
 };
 const equipaje = [
@@ -594,8 +595,9 @@ if (movimiento) {
       }
       if (q(".capsula").length) {
         gsap.fromTo(q(".capsula"), { rotation: -26 }, { rotation: -14, svgOrigin: "60 65", duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: -1, repeatDelay: 0.8 });
-        q(".z").forEach((z, n) => {
-          gsap.fromTo(z, { y: 8, opacity: 0 }, { y: -10, opacity: 1, duration: 1.4, ease: "sine.out", repeat: -1, delay: n * 0.7 });
+        q(".energia").forEach((rayo, n) => {
+          gsap.fromTo(rayo, { scale: 0.3, opacity: 0, transformOrigin: "50% 50%" },
+            { scale: 1.15, opacity: 1, duration: 0.35, ease: "back.out(3)", yoyo: true, repeat: -1, repeatDelay: 0.6, delay: n * 0.3 });
         });
       }
     }
