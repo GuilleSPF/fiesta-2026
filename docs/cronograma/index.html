@@ -21,6 +21,8 @@
       <div class="estrellas" id="estrellas"></div>
     </div>
 
+    <div class="reloj-dia" id="reloj-dia" aria-hidden="true"><span id="reloj-astro">☀️</span><b id="reloj-hora">09:45</b><span id="reloj-que">Salida del bus</span></div>
+
     <header class="cabecera envoltura">
       <a class="marca" href="../"><img src="../assets/sympatheia-oscuro.png" width="1000" height="208" alt="Sympatheia, volver a la invitación" /></a>
       <a class="volver" href="../">← La invitación</a>
@@ -29,7 +31,22 @@
     <main>
       <section class="portada envoltura" aria-labelledby="titulo">
         <p class="fecha"><time datetime="2026-12-19">Sábado 19 de diciembre de 2026</time></p>
-        <h1 id="titulo"><span class="linea">Así va a ser</span> <em>el día.</em></h1>
+        <div class="portada-grilla">
+          <h1 id="titulo" aria-label="Así va a ser el día">
+            <span class="linea">Así va a ser</span>
+            <span class="rotador" aria-hidden="true"><span class="rotador-palabra" id="rotador-palabra">el día.</span></span>
+          </h1>
+          <div class="reloj-portada" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle class="esfera" cx="60" cy="60" r="54" />
+              <g id="marcas"></g>
+              <line class="aguja-hora" id="aguja-hora" x1="60" y1="60" x2="60" y2="32" />
+              <line class="aguja-minuto" id="aguja-minuto" x1="60" y1="60" x2="60" y2="16" />
+              <circle class="centro" cx="60" cy="60" r="5" />
+            </svg>
+            <p class="reloj-portada-texto"><b id="reloj-portada-hora">09:45</b> <span id="reloj-portada-que">Sale el bus</span></p>
+          </div>
+        </div>
         <div class="estado" id="estado" aria-live="polite">
           <p class="estado-etiqueta" id="estado-etiqueta">Falta para que salga el bus</p>
           <p class="estado-valor" id="estado-valor">—</p>
@@ -44,25 +61,47 @@
 
       <section class="linea-tiempo envoltura" id="linea" aria-labelledby="titulo-linea">
         <h2 id="titulo-linea" class="oculto">Cronograma del día</h2>
-        <div class="riel" aria-hidden="true"><span class="riel-relleno" id="riel-relleno"></span></div>
+        <div class="riel" aria-hidden="true"><span class="riel-relleno" id="riel-relleno"></span><span class="viajero" id="viajero"></span></div>
         <ol class="eventos" id="eventos"></ol>
       </section>
 
-      <section class="mochila envoltura" id="mochila" aria-labelledby="titulo-mochila">
-        <div class="aviso-bus">
+      <section class="mochila" id="mochila" aria-labelledby="titulo-mochila">
+        <div class="aviso-bus envoltura">
           <span class="aviso-icono" aria-hidden="true">🚌</span>
           <div>
             <p class="aviso-titulo">El bus sale a más tardar a las <strong>09:45</strong></p>
             <p>Desde Plaza Libertad, Villarrica. Llegá unos minutos antes: no esperamos a nadie 😅</p>
           </div>
         </div>
-        <div class="lista-cabecera">
-          <h2 id="titulo-mochila">¿Qué llevo?</h2>
-          <p>Tocá cada cosa cuando ya la tengas en la mochila.</p>
+
+        <div class="equipaje" id="equipaje">
+          <div class="equipaje-escena">
+            <div class="equipaje-titulo envoltura">
+              <p class="sello">Obligatorio</p>
+              <h2 id="titulo-mochila">Llevá sí o sí</h2>
+              <p>Sin esto no subís al bus 😄</p>
+            </div>
+            <div class="escenario" id="escenario" aria-hidden="true">
+              <div class="objetos" id="objetos"></div>
+              <div class="bolso" id="bolso">
+                <svg viewBox="0 0 200 220" class="bolso-svg">
+                  <path class="correa" d="M70 60 Q70 22 100 22 Q130 22 130 60" />
+                  <rect class="cuerpo" x="34" y="56" width="132" height="150" rx="34" />
+                  <rect class="bolsillo" x="58" y="128" width="84" height="56" rx="16" />
+                  <path class="cierre" d="M40 92 Q100 110 160 92" />
+                  <circle class="tirador" cx="100" cy="102" r="6" />
+                  <path class="logo" d="M92 150 l8 -8 l8 8 l-8 8 z" />
+                </svg>
+                <p class="contador" id="contador">0/6</p>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="progreso" aria-hidden="true"><span id="progreso-barra"></span></div>
-        <p class="progreso-texto" id="progreso-texto" aria-live="polite"></p>
-        <ul class="checklist" id="checklist"></ul>
+
+        <div class="repaso envoltura">
+          <h3>Repaso rápido</h3>
+          <ul class="repaso-lista" id="repaso"></ul>
+        </div>
       </section>
     </main>
 
