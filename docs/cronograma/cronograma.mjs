@@ -243,7 +243,7 @@ $("calendario").addEventListener("click", () => {
     `DTEND:${utc(FIN)}`,
     "SUMMARY:Fiesta de fin de año 🎉",
     "LOCATION:Salida: Plaza Libertad\\, Villarrica",
-    `DESCRIPTION:El bus sale a más tardar 09:45.\\n\\n${programa}\\n\\nLlevar sí o sí: ${llevar}.\\nEl kit anti resaca lo entregamos nosotros: el que quiera\\, que lo tome antes de ir.`,
+    `DESCRIPTION:El bus sale a más tardar 09:45.\\n\\n${programa}\\n\\nLlevar sí o sí: ${llevar}.\\nKit anti resaca: ya viene incluido\\, lo entregamos antes de la fiesta. Tomalo antes de ir.`,
     "BEGIN:VALARM", "TRIGGER:-PT12H", "ACTION:DISPLAY", "DESCRIPTION:Mañana es la fiesta: preparar la mochila", "END:VALARM",
     "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", "DESCRIPTION:El bus sale a las 09:45", "END:VALARM",
     "END:VEVENT", "END:VCALENDAR",
