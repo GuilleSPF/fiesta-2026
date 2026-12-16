@@ -53,8 +53,8 @@ button { font: inherit; cursor: pointer; }
 /* Cover */
 .portada { min-height: calc(100svh - 5rem); display: grid; align-content: center; justify-items: start; gap: 1.4rem; padding-block: 2rem 5rem; position: relative; }
 .fecha { font: 700 .85rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #fff1c9; }
-h1 { font: 400 clamp(4.2rem, 12vw, 9.5rem)/.85 var(--serif); letter-spacing: -.04em; color: var(--crema); text-shadow: 0 8px 50px #1a103066; perspective: 800px; }
-h1 .linea, h1 em { display: block; }
+h1 { font: 400 clamp(4.2rem, 7.6vw, 7.4rem)/.88 var(--serif); letter-spacing: -.04em; color: var(--crema); text-shadow: 0 8px 50px #1a103066; perspective: 800px; }
+h1 .linea, h1 em { display: block; white-space: nowrap; }
 h1 em { color: var(--lima); }
 .palabra { display: inline-block; white-space: nowrap; }
 .letra { display: inline-block; transform-origin: 50% 100%; }
@@ -214,6 +214,7 @@ h1 em { color: var(--lima); }
   .icono { width: 2.6rem; height: 2.6rem; font-size: 1.35rem; }
   .aviso-bus { flex-direction: column; align-items: flex-start; }
   .portada-grilla { grid-template-columns: 1fr; gap: 1.2rem; }
+  h1 { font-size: clamp(3.6rem, 17vw, 5rem); }
   .reloj-portada { grid-template-columns: auto 1fr; justify-items: start; align-items: center; width: auto; gap: .9rem; }
   .reloj-portada svg { width: 5.5rem; }
   .reloj-portada-texto { text-align: left; }

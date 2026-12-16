@@ -28,13 +28,14 @@ const momentos = [
 
 // Words for the cover title, each with its time for the clock.
 const destacados = [
-  ["el día.", "09:45", "Sale el bus", "#e4ed50"],
-  ["el tereré", "11:00", "Tereré e integración", "#9ee493"],
-  ["el almuerzo", "13:00", "Almuerzo", "#ffc68c"],
-  ["la piscina", "15:00", "Piscina y fútbol", "#7fd3ff"],
-  ["la premiación", "19:30", "Premiación", "#e4ed50"],
-  ["la cena", "21:00", "Cena", "#ff9c7a"],
-  ["los regalos", "22:00", "Regalos y cierre", "#cfc3ff"],
+  ["fiesta.", "09:45", "Sale el bus", "#e4ed50"],
+  ["tereré", "11:00", "Tereré e integración", "#9ee493"],
+  ["comida", "13:00", "Almuerzo", "#ffc68c"],
+  ["piscina", "15:00", "Juegos, piscina y fútbol", "#7fd3ff"],
+  ["fútbol", "17:00", "Siguen las actividades", "#b6f08c"],
+  ["música", "19:00", "Música e integración", "#cfc3ff"],
+  ["premios", "19:30", "Premiación", "#e4ed50"],
+  ["regalos", "22:00", "Regalos y cierre", "#ff9c7a"],
 ];
 
 // ---------- Hand-drawn icons for what to bring ----------
