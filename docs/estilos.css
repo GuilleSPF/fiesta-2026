@@ -877,3 +877,10 @@ main { overflow-x: clip; }
 .vote-hint > span:last-child { font-size: 1.2rem; font-weight: 750; }
 .vote-hint:hover { transform: translateY(-2px); }
 .vote-hint:focus-visible { outline-color: #fff1c9; }
+
+.cronograma-link {
+  display: inline-flex; align-items: center; gap: .55rem; margin-top: 1.1rem; padding: .7rem 1.1rem;
+  border-radius: 3rem; background: #11201a; color: #e4ed50; font-weight: 750; text-decoration: none;
+  transition: transform .2s, gap .2s;
+}
+.cronograma-link:hover { transform: translateY(-2px); gap: .85rem; }

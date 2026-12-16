@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es-PY">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#251643" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Cronograma · Fiesta de fin de año 2026</title>
+    <link rel="stylesheet" href="./cronograma.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;550;650;750&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <script defer src="../vendor/gsap.min.js"></script>
+    <script type="module" src="./cronograma.mjs"></script>
+  </head>
+  <body>
+    <div class="cielo" aria-hidden="true">
+      <div class="astro" id="astro"><span class="sol"></span><span class="luna"></span></div>
+      <div class="estrellas" id="estrellas"></div>
+    </div>
+
+    <header class="cabecera envoltura">
+      <a class="marca" href="../"><img src="../assets/sympatheia-oscuro.png" width="1000" height="208" alt="Sympatheia, volver a la invitación" /></a>
+      <a class="volver" href="../">← La invitación</a>
+    </header>
+
+    <main>
+      <section class="portada envoltura" aria-labelledby="titulo">
+        <p class="fecha"><time datetime="2026-12-19">Sábado 19 de diciembre de 2026</time></p>
+        <h1 id="titulo"><span class="linea">Así va a ser</span> <em>el día.</em></h1>
+        <div class="estado" id="estado" aria-live="polite">
+          <p class="estado-etiqueta" id="estado-etiqueta">Falta para que salga el bus</p>
+          <p class="estado-valor" id="estado-valor">—</p>
+          <p class="estado-extra" id="estado-extra"></p>
+        </div>
+        <div class="botones">
+          <button type="button" class="boton lima" id="ir-ahora" hidden>Ver lo que pasa ahora ↓</button>
+          <button type="button" class="boton" id="calendario">📅 Agregar a mi calendario</button>
+        </div>
+        <a class="pista" href="#linea"><span aria-hidden="true">↓</span> El cronograma</a>
+      </section>
+
+      <section class="linea-tiempo envoltura" id="linea" aria-labelledby="titulo-linea">
+        <h2 id="titulo-linea" class="oculto">Cronograma del día</h2>
+        <div class="riel" aria-hidden="true"><span class="riel-relleno" id="riel-relleno"></span></div>
+        <ol class="eventos" id="eventos"></ol>
+      </section>
+
+      <section class="mochila envoltura" id="mochila" aria-labelledby="titulo-mochila">
+        <div class="aviso-bus">
+          <span class="aviso-icono" aria-hidden="true">🚌</span>
+          <div>
+            <p class="aviso-titulo">El bus sale a más tardar a las <strong>09:45</strong></p>
+            <p>Desde Plaza Libertad, Villarrica. Llegá unos minutos antes: no esperamos a nadie 😅</p>
+          </div>
+        </div>
+        <div class="lista-cabecera">
+          <h2 id="titulo-mochila">¿Qué llevo?</h2>
+          <p>Tocá cada cosa cuando ya la tengas en la mochila.</p>
+        </div>
+        <div class="progreso" aria-hidden="true"><span id="progreso-barra"></span></div>
+        <p class="progreso-texto" id="progreso-texto" aria-live="polite"></p>
+        <ul class="checklist" id="checklist"></ul>
+      </section>
+    </main>
+
+    <footer class="pie envoltura">
+      <img src="../assets/sympatheia-simbolo.svg" width="40" height="40" alt="" />
+      <p>Nos vemos el sábado 🎉</p>
+      <a href="../">Volver a la invitación</a>
+    </footer>
+  </body>
+</html>

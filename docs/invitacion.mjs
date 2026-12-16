@@ -15,7 +15,7 @@ const $ = (id) => document.getElementById(id);
 const preview = new URLSearchParams(location.search).get("demo") === "1";
 const request = preview ? callDemo : callFiesta;
 const pass = $("pass");
-const departure = Date.parse("2026-12-19T10:00:00-03:00");
+const departure = Date.parse("2026-12-19T09:45:00-03:00");
 
 
 function tick() {
