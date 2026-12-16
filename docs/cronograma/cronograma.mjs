@@ -266,6 +266,10 @@ premio.addEventListener("click", () => {
   }
 });
 
+// ---------- Venue photos (day and night) ----------
+const quinta = true;
+document.documentElement.classList.add("con-quinta");
+
 // ---------- Cover clock (static) ----------
 const marcas = $("marcas");
 for (let n = 0; n < 12; n++) {
@@ -372,6 +376,19 @@ if (movimiento) {
       .fromTo("#astro .luna", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3 }, 2.6)
       .to("#astro", { y: "12vh", duration: 0.3, ease: "power2.out" }, 2.7)
       .fromTo("#estrellas", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.55);
+    if (quinta) {
+      // Morning soft and warm, midday bright, golden sunset, then the lit-up night shot fades in.
+      cielo
+        .fromTo("#quinta-dia",
+          { filter: "brightness(0.8) saturate(0.9) sepia(0.2) hue-rotate(0deg)", scale: 1.12 },
+          { filter: "brightness(1.12) saturate(1.2) sepia(0) hue-rotate(0deg)", scale: 1.04, duration: 1 }, 0)
+        .to("#quinta-dia", { filter: "brightness(0.9) saturate(1.4) sepia(0.5) hue-rotate(-12deg)", scale: 1, duration: 1 }, 1)
+        .to("#quinta-dia", { filter: "brightness(0.3) saturate(0.7) sepia(0.3) hue-rotate(-20deg)", duration: 0.6 }, 2)
+        .fromTo("#quinta-noche",
+          { opacity: 0, filter: "brightness(0.4) saturate(0.8)", scale: 1.1 },
+          { opacity: 1, filter: "brightness(1.15) saturate(1.15)", scale: 1, duration: 0.8 }, 2.2)
+        .fromTo("#estrellas", { opacity: 0 }, { opacity: 0.5, duration: 0.4, immediateRender: false }, 2.55);
+    }
     const avanceCielo = { p: 0 };
     const cieloSegunHora = (min) => {
       const puntos = [[585, 0], [780, 0.33], [1110, 0.62], [1200, 0.86], [1350, 1]];
