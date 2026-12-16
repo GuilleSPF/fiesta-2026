@@ -160,9 +160,19 @@ h1 em { color: var(--lima); }
 .repaso-lista span:not(.repaso-icono) { color: #e9dcef; font-size: .88rem; }
 .repaso-lista strong::after { content: " · obligatorio"; color: var(--lima); font: 800 .72rem var(--cond); letter-spacing: .1em; text-transform: uppercase; }
 /* With motion: the scene is pinned while the items fly into the backpack. */
-.equipaje-animado .equipaje { height: calc(100svh + 6 * 70svh); }
+.equipaje-animado .equipaje { height: calc(100svh + var(--piezas, 5) * 70svh); }
 .equipaje-animado .equipaje-escena { position: sticky; top: 0; height: 100svh; }
 .equipaje-animado .escenario { display: block; }
+
+.kit {
+  display: flex; align-items: center; gap: 1.2rem; margin-top: 2rem; padding: 1.2rem 1.4rem; border-radius: 1.4rem;
+  background: linear-gradient(120deg, #3b1f6bdd, #5a2350dd); border: 2px dashed #e4ed5080; backdrop-filter: blur(12px);
+}
+.kit-icono { flex: none; width: 5.5rem; height: 5.5rem; }
+.kit-icono svg { width: 100%; height: 100%; overflow: hidden; }
+.kit-sello { display: inline-block; padding: .15rem .6rem; border-radius: 2rem; background: var(--lima); color: var(--tinta); font: 800 .75rem var(--cond); letter-spacing: .14em; text-transform: uppercase; }
+.kit h3 { font: 800 clamp(1.3rem, 3.4vw, 1.7rem)/1.1 var(--cond); margin: .35rem 0 .2rem; }
+.kit p:last-child { color: #f4deeb; }
 
 /* Cover: rotating word and clock */
 .portada-grilla { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2rem; width: 100%; }

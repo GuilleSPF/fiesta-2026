@@ -12,14 +12,13 @@ const momentos = [
   { h: "10:00", t: "Llegada y bienvenida", d: "Arranca el día.", i: "👋" },
   { h: "10:30", t: "Sesión de fotos y tereré rupa", d: "Algo rico para empezar mientras pasan por la cámara.", i: "📸" },
   { h: "11:00", t: "Tereré, fotos e integración", d: "Ronda de tereré y a conocerse más.", i: "🧉" },
-  { h: "12:30", t: "Fin de la sesión de fotos", d: "Última oportunidad para salir lindo.", i: "🎞️" },
+  { h: "12:30", hasta: "13:00", t: "Premiación: 29 categorías divertidas", d: "Termina la sesión de fotos y arrancan los premios del equipo, todo en joda. Tocá para festejar.", i: "🏆", tipo: "premio" },
   { h: "13:00", t: "Almuerzo", d: "A la mesa.", i: "🍖" },
   { h: "14:00", t: "Sobremesa, música y descanso", d: "Siesta permitida.", i: "🎶" },
   { h: "15:00", t: "Juegos, piscina y fútbol", d: "Traé la malla y los botines.", i: "⚽" },
   { h: "17:00", t: "Continuación de las actividades", d: "Seguimos con todo.", i: "🏐" },
   { h: "18:00", t: "Baño y cambio de ropa", d: "Ponete la ropa de la noche.", i: "🚿" },
   { h: "19:00", t: "Música y momento de integración", d: "Empieza la noche.", i: "🎉" },
-  { h: "19:30", t: "Premiación: 29 categorías divertidas", d: "Los premios del equipo, todo en joda. Tocá para festejar.", i: "🏆", tipo: "premio" },
   { h: "20:45", t: "Foto grupal", d: "Todos juntos, nadie se esconde.", i: "📷" },
   { h: "21:00", t: "Cena", d: "La última comida del año juntos.", i: "🍽️" },
   { h: "22:00", t: "Entrega de regalos y palabras de cierre", d: "Momento emotivo.", i: "🎁", tipo: "regalo" },
@@ -30,11 +29,11 @@ const momentos = [
 const destacados = [
   ["fiesta.", "09:45", "Sale el bus", "#e4ed50"],
   ["tereré", "11:00", "Tereré e integración", "#9ee493"],
+  ["premios", "12:30", "Premiación", "#e4ed50"],
   ["comida", "13:00", "Almuerzo", "#ffc68c"],
   ["piscina", "15:00", "Juegos, piscina y fútbol", "#7fd3ff"],
   ["fútbol", "17:00", "Siguen las actividades", "#b6f08c"],
   ["música", "19:00", "Música e integración", "#cfc3ff"],
-  ["premios", "19:30", "Premiación", "#e4ed50"],
   ["regalos", "22:00", "Regalos y cierre", "#ff9c7a"],
 ];
 
@@ -105,10 +104,9 @@ const iconos = {
 const equipaje = [
   { id: "piscina", t: "Ropa para la piscina", n: "Malla o short de baño." },
   { id: "deporte", t: "Ropa deportiva", n: "Para el fútbol y los juegos." },
-  { id: "noche", t: "Ropa para la noche", n: "Para la premiación y la cena." },
+  { id: "noche", t: "Ropa para la noche", n: "Para la música y la cena." },
   { id: "vasos", t: "Tus propios vasos", n: "Cada uno trae el suyo." },
   { id: "protector", t: "Protector solar", n: "Por si pega fuerte el sol." },
-  { id: "resaca", t: "Kit anti resaca", n: "Lo que te salve al día siguiente 😅" },
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -125,7 +123,7 @@ const tarjetas = momentos.map((m, n) => {
   nodo.className = "tarjeta";
   if (m.tipo === "premio") {
     nodo.type = "button";
-    nodo.setAttribute("aria-label", `${m.h}, ${m.t}. Tocá para festejar`);
+    nodo.setAttribute("aria-label", `${m.h}${m.hasta ? " a " + m.hasta : ""}, ${m.t}. Tocá para festejar`);
   }
   const marca = document.createElement("span");
   marca.className = "punto";
@@ -137,7 +135,7 @@ const tarjetas = momentos.map((m, n) => {
   const textos = document.createElement("div");
   const tiempo = document.createElement("time");
   tiempo.dateTime = `${DIA}T${m.h}-03:00`;
-  tiempo.textContent = m.h;
+  tiempo.textContent = m.hasta ? `${m.h} – ${m.hasta}` : m.h;
   const titulo = document.createElement("h3");
   titulo.textContent = m.t;
   const detalle = document.createElement("p");
@@ -169,6 +167,7 @@ const piezas = equipaje.map((e) => {
   objetos.append(pieza);
   return pieza;
 });
+$("kit-icono").innerHTML = iconos.resaca();
 const repaso = $("repaso");
 for (const e of equipaje) {
   const item = document.createElement("li");
@@ -233,7 +232,7 @@ $("ir-ahora").addEventListener("click", () => {
 // ---------- Calendar (.ics) ----------
 $("calendario").addEventListener("click", () => {
   const utc = (ms) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const programa = momentos.map((m) => `${m.h} ${m.t}`).join("\\n");
+  const programa = momentos.map((m) => `${m.hasta ? m.h + "–" + m.hasta : m.h} ${m.t}`).join("\\n");
   const llevar = equipaje.map((e) => e.t.toLowerCase()).join("\\, ");
   const ics = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Fiesta 2026//Cronograma//ES", "CALSCALE:GREGORIAN",
@@ -244,7 +243,7 @@ $("calendario").addEventListener("click", () => {
     `DTEND:${utc(FIN)}`,
     "SUMMARY:Fiesta de fin de año 🎉",
     "LOCATION:Salida: Plaza Libertad\\, Villarrica",
-    `DESCRIPTION:El bus sale a más tardar 09:45.\\n\\n${programa}\\n\\nLlevar sí o sí: ${llevar}.`,
+    `DESCRIPTION:El bus sale a más tardar 09:45.\\n\\n${programa}\\n\\nLlevar sí o sí: ${llevar}.\\nEl kit anti resaca lo entregamos nosotros: el que quiera\\, que lo tome antes de ir.`,
     "BEGIN:VALARM", "TRIGGER:-PT12H", "ACTION:DISPLAY", "DESCRIPTION:Mañana es la fiesta: preparar la mochila", "END:VALARM",
     "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", "DESCRIPTION:El bus sale a las 09:45", "END:VALARM",
     "END:VEVENT", "END:VCALENDAR",
@@ -503,6 +502,7 @@ if (movimiento) {
     const bolso = $("bolso");
     const contador = $("contador");
     document.documentElement.classList.add("equipaje-animado");
+    equipajeBox.style.setProperty("--piezas", piezas.length);
     const desplazamiento = (pieza) => {
       const a = pieza.getBoundingClientRect();
       const b = bolso.getBoundingClientRect();
@@ -535,15 +535,15 @@ if (movimiento) {
       if (cantidad === guardados) return;
       const subio = cantidad > guardados;
       guardados = cantidad;
-      contador.textContent = `${cantidad}/6`;
-      bolso.classList.toggle("lista", cantidad === 6);
+      contador.textContent = `${cantidad}/${piezas.length}`;
+      bolso.classList.toggle("lista", cantidad === piezas.length);
       gsap.to(".bolso-svg .cuerpo", { attr: { x: 34 - cantidad * 2, width: 132 + cantidad * 4 }, duration: 0.5, ease: "elastic.out(1, .5)" });
       if (subio) {
         gsap.fromTo(bolso, { scaleY: 0.82, scaleX: 1.14 }, { scaleY: 1, scaleX: 1, duration: 0.7, ease: "elastic.out(1, .35)", overwrite: true });
         gsap.fromTo(contador, { scale: 1.5 }, { scale: 1, duration: 0.5, ease: "back.out(3)" });
       }
-      if (cantidad === 6) {
-        contador.textContent = "¡Lista! 6/6";
+      if (cantidad === piezas.length) {
+        contador.textContent = `¡Lista! ${cantidad}/${piezas.length}`;
         gsap.fromTo(".bolso-svg .cierre", { strokeDasharray: 140, strokeDashoffset: 140 }, { strokeDashoffset: 0, duration: 0.6 });
         if (!celebrado) { celebrado = true; burst(); }
       }
@@ -562,7 +562,7 @@ if (movimiento) {
     }
 
     // Idle loops for the icons.
-    for (const svg of document.querySelectorAll(".objeto-icono svg, .repaso-icono svg")) {
+    for (const svg of document.querySelectorAll(".objeto-icono svg, .repaso-icono svg, .kit-icono svg")) {
       const q = (sel) => svg.querySelectorAll(sel);
       if (q(".anillo").length) {
         gsap.to(q(".anillo"), { y: -6, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: -1 });
