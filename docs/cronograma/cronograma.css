@@ -144,16 +144,21 @@ h1 em { color: var(--lima); }
 .aviso-bus p:not(.aviso-titulo) { font-weight: 550; margin-top: .2rem; }
 .equipaje { margin-top: 3rem; }
 .equipaje-escena { display: grid; grid-template-rows: auto 1fr; }
-.equipaje-titulo { text-align: center; padding-top: 1.5rem; }
+.equipaje-titulo { text-align: center; padding-top: 1.5rem; text-shadow: 0 2px 18px #120a22, 0 0 40px #120a22cc; }
 .sello { display: inline-block; padding: .25rem .8rem; border-radius: 2rem; background: var(--coral); color: var(--tinta); font: 800 .85rem var(--cond); letter-spacing: .14em; text-transform: uppercase; transform: rotate(-3deg); }
 .equipaje-titulo h2 { font: 400 clamp(3.4rem, 10vw, 6.5rem)/.9 var(--serif); letter-spacing: -.03em; margin-top: .5rem; }
 .equipaje-titulo > p:last-child { color: #f4deeb; font-weight: 650; margin-top: .3rem; }
 .escenario { display: none; position: relative; }
-.objeto { position: absolute; left: 50%; top: 4%; width: min(80vw, 22rem); margin-left: max(-40vw, -11rem); display: grid; justify-items: center; text-align: center; visibility: hidden; }
-.objeto-icono { width: clamp(9rem, 30vw, 13rem); aspect-ratio: 1; padding: 1.2rem; border-radius: 2.2rem; background: #1a1030b3; border: 1px solid #fff5df33; backdrop-filter: blur(12px); box-shadow: 0 30px 70px -25px #000c; }
+.objeto {
+  position: absolute; left: 50%; top: 2%; width: min(84vw, 22rem); margin-left: max(-42vw, -11rem);
+  display: grid; justify-items: center; text-align: center; visibility: hidden;
+  padding: 1.2rem 1.2rem 1.3rem; border-radius: 2rem;
+  background: #140b24f2; border: 1px solid #e4ed5059; box-shadow: 0 30px 80px -20px #000e, 0 0 0 6px #140b2455;
+}
+.objeto-icono { width: clamp(8rem, 26vw, 11rem); aspect-ratio: 1; padding: 1rem; border-radius: 1.6rem; background: #ffffff0f; }
 .objeto-icono svg { display: block; width: 100%; height: 100%; overflow: hidden; }
-.objeto-titulo { margin-top: 1rem; font: 800 clamp(1.7rem, 5vw, 2.4rem)/1.05 var(--cond); }
-.objeto-nota { color: #f4deeb; margin-top: .2rem; }
+.objeto-titulo { margin-top: .9rem; font: 800 clamp(1.7rem, 5vw, 2.3rem)/1.05 var(--cond); color: #fff; }
+.objeto-nota { color: #f4deeb; margin-top: .25rem; font-weight: 550; }
 .bolso { position: absolute; left: 50%; bottom: 3%; width: clamp(7.5rem, 20vw, 10.5rem); margin-left: calc(clamp(7.5rem, 20vw, 10.5rem) / -2); display: grid; justify-items: center; transform-origin: 50% 100%; }
 .bolso-svg { width: 100%; overflow: visible; filter: drop-shadow(0 18px 30px #0008); }
 .bolso-svg .correa { fill: none; stroke: #1a1030; stroke-width: 12; stroke-linecap: round; }
